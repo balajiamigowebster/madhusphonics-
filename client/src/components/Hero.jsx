@@ -231,33 +231,22 @@ export default function Hero({ academyInfo, videos = [], onOpenBooking }) {
             transition={{ duration: 0.55 }}
             className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"
           >
-            {(academyInfo?.stats || []).map((stat, idx) => (
+            {(academyInfo?.stats || []).map((stat) => (
               <motion.div
                 key={stat.id}
                 whileHover={{ y: -4 }}
                 transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                className="rounded-2xl bg-white border border-ink/8 p-5 sm:p-6 shadow-sm hover:shadow-soft transition-shadow"
+                className="rounded-2xl bg-white border border-ink/8 p-5 sm:p-6 shadow-sm hover:shadow-soft transition-shadow flex items-center justify-between gap-3"
               >
-                <div className="flex items-center justify-between mb-2">
-                  <span
-                    className={`w-2.5 h-2.5 rounded-full ${
-                      idx === 0
-                        ? "bg-saffron"
-                        : idx === 1
-                        ? "bg-coral"
-                        : idx === 2
-                        ? "bg-ink"
-                        : "bg-sage"
-                    }`}
-                  />
-                  <Users className="w-4 h-4 text-ink/25" />
+                <div>
+                  <div className="font-display font-extrabold text-3xl sm:text-4xl text-ink">
+                    <AnimatedCounter value={stat.value} suffix={stat.suffix} />
+                  </div>
+                  <div className="text-xs sm:text-sm font-medium text-ink/65 mt-1">
+                    {stat.label}
+                  </div>
                 </div>
-                <div className="font-display font-extrabold text-3xl sm:text-4xl text-ink">
-                  <AnimatedCounter value={stat.value} suffix={stat.suffix} />
-                </div>
-                <div className="text-xs sm:text-sm font-medium text-ink/65 mt-1">
-                  {stat.label}
-                </div>
+                <Users className="w-5 h-5 text-ink/20 shrink-0" />
               </motion.div>
             ))}
           </motion.div>
