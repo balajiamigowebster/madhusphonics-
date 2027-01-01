@@ -14,12 +14,9 @@ export default function AnnouncementPopup({ onOpenBooking }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const dismissed = sessionStorage.getItem("mp_poster_popup_closed");
-    if (dismissed) return;
-
     const timer = setTimeout(() => {
       setOpen(true);
-    }, 900);
+    }, 700);
 
     return () => clearTimeout(timer);
   }, []);
@@ -35,7 +32,6 @@ export default function AnnouncementPopup({ onOpenBooking }) {
 
   const handleClose = () => {
     setOpen(false);
-    sessionStorage.setItem("mp_poster_popup_closed", "1");
   };
 
   const handleBookNow = () => {
