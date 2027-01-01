@@ -16,6 +16,7 @@ import BlogsSection from "./components/BlogsSection.jsx";
 import TestimonialsSection from "./components/TestimonialsSection.jsx";
 import ContactSection from "./components/ContactSection.jsx";
 import BookingModal from "./components/BookingModal.jsx";
+import AnnouncementPopup from "./components/AnnouncementPopup.jsx";
 import Footer from "./components/Footer.jsx";
 
 export default function App() {
@@ -119,6 +120,7 @@ export default function App() {
         programs={content.programs}
         onClose={() => setBookingModal((prev) => ({ ...prev, open: false }))}
       />
+      <AnnouncementPopup onOpenBooking={openBooking} />
     </div>
   );
 }
