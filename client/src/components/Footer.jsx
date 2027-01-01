@@ -154,7 +154,17 @@ export default function Footer({ academyInfo }) {
               © {new Date().getFullYear()} Madhu’s Phonics &amp; Handwriting. All
               rights reserved.
             </p>
-            <p>Kovilambakkam, Chennai • English &amp; Tamil Phonics Specialists</p>
+            <p>
+              Designed &amp; Developed by{" "}
+              <a
+                href="https://amigowebster.com"
+                target="_blank"
+                rel="noreferrer"
+                className="text-saffron font-semibold hover:underline"
+              >
+                amigowebster.com
+              </a>
+            </p>
           </div>
         </div>
       </footer>
