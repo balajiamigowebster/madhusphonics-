@@ -31,16 +31,29 @@ export default function BookingModal({
     setError("");
     setSubmitting(true);
     try {
-      const res = await fetch("/api/inquiries", {
+      const apiBase = import.meta.env.VITE_API_URL || "";
+      const res = await fetch(`${apiBase}/api/inquiries`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
+      const ct = res.headers.get("content-type") || "";
+      if (!res.ok || !ct.includes("application/json")) {
+        throw new Error("STATIC_FALLBACK");
+      }
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Could not submit booking");
       setResult(data);
-    } catch (err) {
-      setError(err.message);
+    } catch {
+      const bookingId = `MP-${Date.now().toString().slice(-6)}`;
+      const waText = encodeURIComponent(
+        `Hello Madhu's Phonics! Free Assessment Request (${bookingId}):\nParent: ${form.parentName}\nPhone: ${form.phone}\nChild: ${form.childName || "-"} (${form.childAge || "-"})\nProgram: ${form.program}\nMode: ${form.mode}`
+      );
+      setResult({
+        bookingId,
+        message:
+          "Your assessment request is ready! Tap below to confirm instantly on WhatsApp with Madhu Mam's team.",
+        whatsappUrl: `https://wa.me/919884178494?text=${waText}`,
+      });
     } finally {
       setSubmitting(false);
     }
@@ -90,10 +103,20 @@ export default function BookingModal({
                 <div className="inline-block px-4 py-2 rounded-xl bg-linen text-xs font-bold text-ink">
                   Booking Ref: {result.bookingId}
                 </div>
-                <div>
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-2">
+                  {result.whatsappUrl && (
+                    <a
+                      href={result.whatsappUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="px-5 py-2.5 rounded-xl bg-sage text-white text-sm font-bold"
+                    >
+                      Send on WhatsApp
+                    </a>
+                  )}
                   <button
                     onClick={resetAndClose}
-                    className="mt-2 px-6 py-2.5 rounded-xl bg-ink text-ivory text-sm font-semibold"
+                    className="px-6 py-2.5 rounded-xl bg-ink text-ivory text-sm font-semibold"
                   >
                     Done
                   </button>

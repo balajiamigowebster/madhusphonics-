@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { fallbackContent } from "./data/fallbackContent.js";
 import ScrollProgress from "./components/ScrollProgress.jsx";
 import FloatingAcademyBackdrop from "./components/FloatingAcademyBackdrop.jsx";
 import Navbar from "./components/Navbar.jsx";
@@ -19,8 +19,7 @@ import BookingModal from "./components/BookingModal.jsx";
 import Footer from "./components/Footer.jsx";
 
 export default function App() {
-  const [content, setContent] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [content, setContent] = useState(fallbackContent);
   const [bookingModal, setBookingModal] = useState({
     open: false,
     program: "English Phonics Mastery",
@@ -28,20 +27,21 @@ export default function App() {
 
   useEffect(() => {
     let active = true;
-    fetch("/api/content")
+    const apiBase = import.meta.env.VITE_API_URL || "";
+    fetch(`${apiBase}/api/content`)
       .then((res) => {
-        if (!res.ok) throw new Error("API error");
+        if (!res.ok) throw new Error("API unavailable");
+        const ct = res.headers.get("content-type") || "";
+        if (!ct.includes("application/json")) throw new Error("Non-JSON response");
         return res.json();
       })
       .then((data) => {
-        if (active) {
+        if (active && data?.academyInfo) {
           setContent(data);
-          setLoading(false);
         }
       })
-      .catch((err) => {
-        console.error("Failed to fetch academy content:", err);
-        if (active) setLoading(false);
+      .catch(() => {
+        // Static deployment fallback already active
       });
     return () => {
       active = false;
@@ -66,39 +66,6 @@ export default function App() {
         : prev
     );
   };
-
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-ivory flex flex-col items-center justify-center gap-4">
-        <motion.img
-          src="/images/logo.png"
-          alt="Madhu's Phonics"
-          animate={{ scale: [0.95, 1.05, 0.95] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-          className="w-20 h-20 object-contain rounded-2xl shadow-soft bg-white p-2"
-        />
-        <div className="font-display font-bold text-ink text-lg">
-          Loading Madhu’s Phonics...
-        </div>
-      </div>
-    );
-  }
-
-  if (!content) {
-    return (
-      <div className="min-h-screen bg-ivory flex items-center justify-center p-6 text-center">
-        <div className="max-w-md rounded-3xl bg-white p-8 shadow-soft border border-ink/10 space-y-3">
-          <h1 className="font-display font-bold text-2xl text-ink">
-            Backend Server Not Connected
-          </h1>
-          <p className="text-sm text-ink/70">
-            Please ensure the Node.js backend is running on port 5050 (`npm run
-            dev:server`).
-          </p>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-ivory text-ink selection:bg-saffron/40 relative">

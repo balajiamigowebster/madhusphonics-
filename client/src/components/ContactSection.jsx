@@ -30,26 +30,29 @@ export default function ContactSection({ academyInfo, programs = [] }) {
     setError("");
     setSubmitting(true);
     try {
-      const res = await fetch("/api/inquiries", {
+      const apiBase = import.meta.env.VITE_API_URL || "";
+      const res = await fetch(`${apiBase}/api/inquiries`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
+      const ct = res.headers.get("content-type") || "";
+      if (!res.ok || !ct.includes("application/json")) {
+        throw new Error("STATIC_FALLBACK");
+      }
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Unable to submit enquiry");
       setResult(data);
-      setForm({
-        parentName: "",
-        childName: "",
-        childAge: "",
-        phone: "",
-        email: "",
-        program: "English Phonics Mastery",
-        mode: "Offline (Kovilambakkam, Chennai)",
-        message: "",
+    } catch {
+      const bookingId = `MP-${Date.now().toString().slice(-6)}`;
+      const waText = encodeURIComponent(
+        `Hello Madhu's Phonics! Enquiry (${bookingId}):\nParent: ${form.parentName}\nPhone: ${form.phone}\nChild: ${form.childName || "-"} (${form.childAge || "-"})\nProgram: ${form.program}\nMode: ${form.mode}\nMessage: ${form.message || "-"}`
+      );
+      setResult({
+        bookingId,
+        message:
+          "Your enquiry is ready! Tap below to send directly via WhatsApp to Madhu Mam's team.",
+        whatsappUrl: `https://wa.me/919884178494?text=${waText}`,
       });
-    } catch (err) {
-      setError(err.message);
     } finally {
       setSubmitting(false);
     }
@@ -185,10 +188,20 @@ export default function ContactSection({ academyInfo, programs = [] }) {
                 <div className="inline-block px-4 py-2 rounded-xl bg-linen text-xs font-bold text-ink">
                   Reference ID: {result.bookingId}
                 </div>
-                <div>
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                  {result.whatsappUrl && (
+                    <a
+                      href={result.whatsappUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="px-5 py-2.5 rounded-xl bg-sage text-white text-sm font-bold"
+                    >
+                      Send via WhatsApp
+                    </a>
+                  )}
                   <button
                     onClick={() => setResult(null)}
-                    className="mt-4 px-5 py-2.5 rounded-xl bg-ink text-ivory text-sm font-semibold"
+                    className="px-5 py-2.5 rounded-xl bg-ink text-ivory text-sm font-semibold"
                   >
                     Send Another Enquiry
                   </button>
