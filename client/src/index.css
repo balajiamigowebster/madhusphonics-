@@ -34,6 +34,32 @@
   -webkit-text-fill-color: transparent;
 }
 
+@keyframes floatGentle1 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0) rotate(3deg);
+  }
+}
+
+@keyframes floatGentle2 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(3deg);
+  }
+  50% {
+    transform: translate3d(0, 12px, 0) rotate(-3deg);
+  }
+}
+
+.float-gentle-1 {
+  animation: floatGentle1 7s ease-in-out infinite;
+}
+
+.float-gentle-2 {
+  animation: floatGentle2 8.5s ease-in-out infinite;
+}
+
 /* Custom subtle scrollbar */
 ::-webkit-scrollbar {
   width: 9px;

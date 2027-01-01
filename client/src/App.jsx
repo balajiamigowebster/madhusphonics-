@@ -73,7 +73,7 @@ export default function App() {
       <FloatingAcademyBackdrop />
       <Navbar academyInfo={content.academyInfo} onOpenBooking={openBooking} />
 
-      <main>
+      <main className="relative z-10">
         <Hero
           academyInfo={content.academyInfo}
           videos={content.videos}

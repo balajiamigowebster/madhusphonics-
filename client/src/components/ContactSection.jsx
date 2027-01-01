@@ -59,7 +59,7 @@ export default function ContactSection({ academyInfo, programs = [] }) {
   };
 
   return (
-    <section id="contact" className="py-20 lg:py-28 bg-ivory relative">
+    <section id="contact" className="py-20 lg:py-28 bg-ivory/75 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="max-w-2xl mb-12">
           <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-linen border border-ink/10 text-xs font-bold uppercase tracking-wider text-coral mb-4">

@@ -6,7 +6,7 @@ export default function FounderSection({ founder }) {
   if (!founder) return null;
 
   return (
-    <section id="founder" className="py-20 lg:py-28 bg-ivory relative overflow-hidden">
+    <section id="founder" className="py-20 lg:py-28 bg-ivory/75 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="grid lg:grid-cols-12 gap-12 items-center">
           {/* Portrait Column */}
